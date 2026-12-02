@@ -1,0 +1,9 @@
+# Android Studio Git Ignore
+/.gradle
+/local.properties
+/.idea
+*.iml
+*.kt
+*.java
+build/
+cour1/
