@@ -114,7 +114,8 @@ internal class AuthorizationInterceptor(
         val path = request.url.encodedPath
         val isPublicAuthEndpoint = path.contains("/protocol/openid-connect/token") ||
             path.endsWith("/api/auth/register")
-        val requete = if (token.isNullOrBlank() || isPublicAuthEndpoint) {
+        val hasExplicitAuth = !request.header("Authorization").isNullOrBlank()
+        val requete = if (token.isNullOrBlank() || isPublicAuthEndpoint || hasExplicitAuth) {
             request
         } else {
             request.newBuilder()

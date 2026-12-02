@@ -102,7 +102,7 @@ class ClinicRepository @Inject constructor(
     fun prenomUtilisateur(): String =
         when (userRole()) {
             UserRole.DOCTOR -> _doctorProfile.value?.firstName
-            UserRole.PATIENT -> _patientProfile.value?.firstName
+            UserRole.PATIENT -> tokenProvider.prenom
             UserRole.ADMIN -> tokenProvider.prenom
         }?.takeIf { it.isNotBlank() }
             ?: tokenProvider.prenom.takeIf { it.isNotBlank() }
@@ -111,7 +111,7 @@ class ClinicRepository @Inject constructor(
     fun nomCompletUtilisateur(): String {
         val full = when (userRole()) {
             UserRole.DOCTOR -> _doctorProfile.value?.let { listOfNotNull(it.title, it.firstName, it.lastName).joinToString(" ").trim() }
-            UserRole.PATIENT -> _patientProfile.value?.let { listOfNotNull(it.firstName, it.lastName).joinToString(" ").trim() }
+            UserRole.PATIENT -> null
             UserRole.ADMIN -> null
         }
         if (!full.isNullOrBlank()) return full
@@ -449,6 +449,65 @@ class ClinicRepository @Inject constructor(
             _adminReviews.value = _adminReviews.value.map {
                 if (it.id == reviewId) updated else it
             }
+            Result.success(Unit)
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    /**
+     * Crée un compte médecin complet (Keycloak/Identity + fiche annuaire Médecin)
+     * sans perturber la session administrateur courante.
+     */
+    suspend fun creerCompteMedecinAdmin(
+        firstName: String,
+        lastName: String,
+        email: String,
+        password: String,
+        dateOfBirth: String,
+        title: String,
+        licenseNumber: String,
+        yearsExperience: Int?,
+        phone: String,
+        addressLine: String,
+        city: String,
+        governorate: String,
+        postalCode: String,
+        bio: String,
+    ): Result<Unit> {
+        return try {
+            val cleanEmail = email.trim().lowercase()
+            api.register(
+                com.clinic.copilot.core.network.RegisterUserRequest(
+                    firstName = firstName.trim(),
+                    lastName = lastName.trim(),
+                    email = cleanEmail,
+                    password = password,
+                    dateOfBirth = dateOfBirth.trim(),
+                    role = "DOCTOR",
+                ),
+            )
+            val tokenRes = api.loginKeycloak(
+                username = cleanEmail,
+                password = password,
+            )
+            api.createDoctorProfileWithToken(
+                authorization = "Bearer ${tokenRes.accessToken}",
+                request = DoctorProfileUpdateRequest(
+                    firstName = firstName.trim(),
+                    lastName = lastName.trim(),
+                    title = title.trim().ifBlank { null },
+                    bio = bio.trim().ifBlank { null },
+                    licenseNumber = licenseNumber.trim(),
+                    yearsExperience = yearsExperience,
+                    phone = phone.trim().ifBlank { null },
+                    addressLine = addressLine.trim().ifBlank { null },
+                    city = city.trim().ifBlank { null },
+                    governorate = governorate.trim().ifBlank { null },
+                    postalCode = postalCode.trim().ifBlank { null },
+                ),
+            )
+            chargerDonneesAdmin()
             Result.success(Unit)
         } catch (e: Exception) {
             Result.failure(e)

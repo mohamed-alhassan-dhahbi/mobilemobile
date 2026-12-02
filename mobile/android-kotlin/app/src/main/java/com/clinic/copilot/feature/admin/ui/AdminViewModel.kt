@@ -115,6 +115,59 @@ class AdminViewModel @Inject constructor(
         }
     }
 
+    fun creerCompteMedecin(
+        firstName: String,
+        lastName: String,
+        email: String,
+        password: String,
+        dateOfBirth: String,
+        title: String,
+        licenseNumber: String,
+        yearsExperience: Int?,
+        phone: String,
+        addressLine: String,
+        city: String,
+        governorate: String,
+        postalCode: String,
+        bio: String,
+    ) {
+        if (firstName.isBlank() || lastName.isBlank() || email.isBlank() || password.length < 8 || dateOfBirth.isBlank() || licenseNumber.isBlank()) {
+            _uiState.update {
+                it.copy(feedbackMessage = "Champs requis : Prénom, Nom, E-mail, Mot de passe (8+), Naissance (AAAA-MM-JJ), N° Licence")
+            }
+            return
+        }
+        viewModelScope.launch {
+            _uiState.update { it.copy(isLoading = true) }
+            val res = repository.creerCompteMedecinAdmin(
+                firstName = firstName,
+                lastName = lastName,
+                email = email,
+                password = password,
+                dateOfBirth = dateOfBirth,
+                title = title,
+                licenseNumber = licenseNumber,
+                yearsExperience = yearsExperience,
+                phone = phone,
+                addressLine = addressLine,
+                city = city,
+                governorate = governorate,
+                postalCode = postalCode,
+                bio = bio,
+            )
+            _uiState.update {
+                it.copy(
+                    isLoading = false,
+                    feedbackMessage = if (res.isSuccess) {
+                        "Compte médecin créé avec succès"
+                    } else {
+                        "Échec création médecin : ${res.exceptionOrNull()?.message ?: "vérifiez les champs"}"
+                    },
+                )
+            }
+        }
+    }
+
     fun sauvegarderGateway(url: String) {
         viewModelScope.launch {
             appPreferences.setGatewayBaseUrl(url)

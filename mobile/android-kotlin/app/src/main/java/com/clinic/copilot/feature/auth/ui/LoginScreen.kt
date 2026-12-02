@@ -224,61 +224,7 @@ fun LoginScreen(
                 )
             }
 
-            Spacer(Modifier.height(8.dp))
-
-            // ── Raccourcis de test Démo (3 rôles Keycloak) ──────────────────
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-            ) {
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFFEAF5FF))
-                        .clickable {
-                            email = "nadia.bensalah@demo.clinic.test"
-                            motDePasse = ""
-                            viewModel.effacerErreur()
-                        }
-                        .padding(vertical = 8.dp, horizontal = 4.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("Patient", fontSize = 11.sp, color = ChatColors.primaryBlue, fontWeight = FontWeight.SemiBold)
-                }
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFFF0FDF4))
-                        .clickable {
-                            email = "amira.bensalem@demo.clinic.test"
-                            motDePasse = ""
-                            viewModel.effacerErreur()
-                        }
-                        .padding(vertical = 8.dp, horizontal = 4.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("Médecin", fontSize = 11.sp, color = Color(0xFF16A34A), fontWeight = FontWeight.SemiBold)
-                }
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(Color(0xFFF3E8FF))
-                        .clickable {
-                            email = "admin@clinic.tn"
-                            motDePasse = ""
-                            viewModel.effacerErreur()
-                        }
-                        .padding(vertical = 8.dp, horizontal = 4.dp),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text("Admin", fontSize = 11.sp, color = Color(0xFF7C3AED), fontWeight = FontWeight.SemiBold)
-                }
-            }
-
-            Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(12.dp))
 
             // ── Bouton Se connecter ─────────────────────────────────────────
             Button(

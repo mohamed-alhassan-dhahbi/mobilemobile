@@ -98,7 +98,7 @@ class AppPreferences @Inject constructor(
     }
 
     companion object {
-        const val DEFAULT_GATEWAY_URL = "http://10.0.2.2:8080/"
+        const val DEFAULT_GATEWAY_URL = "http://10.0.2.2:8085/"
 
         private val KEY_GATEWAY_URL = stringPreferencesKey("gateway_base_url")
         private val KEY_REMEMBERED_EMAIL = stringPreferencesKey("remembered_email")

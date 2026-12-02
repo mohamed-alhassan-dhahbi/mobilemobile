@@ -15,9 +15,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Cake
 import androidx.compose.material.icons.filled.Email
+import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Phone
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
@@ -74,6 +77,9 @@ fun RegisterScreen(
     var prenom by rememberSaveable { mutableStateOf("") }
     var nom by rememberSaveable { mutableStateOf("") }
     var email by rememberSaveable { mutableStateOf("") }
+    var dateNaissance by rememberSaveable { mutableStateOf("") }
+    var telephone by rememberSaveable { mutableStateOf("") }
+    var adresse by rememberSaveable { mutableStateOf("") }
     var motDePasse by rememberSaveable { mutableStateOf("") }
     var mdpVisible by rememberSaveable { mutableStateOf(false) }
 
@@ -105,7 +111,7 @@ fun RegisterScreen(
                 color = ChatColors.primaryNavy,
             )
             Text(
-                text = "Votre santé, guidée intelligemment",
+                text = "Créer votre espace Patient",
                 fontSize = 13.sp,
                 color = ChatColors.textSecondary,
                 textAlign = TextAlign.Center,
@@ -161,11 +167,55 @@ fun RegisterScreen(
 
             Spacer(Modifier.height(12.dp))
 
+            // ── Date de naissance ───────────────────────────────────────────
+            OutlinedTextField(
+                value = dateNaissance,
+                onValueChange = { dateNaissance = it; viewModel.effacerErreur() },
+                label = { Text("Date de naissance (AAAA-MM-JJ)") },
+                placeholder = { Text("1995-04-20") },
+                leadingIcon = { Icon(Icons.Default.Cake, contentDescription = null, tint = ChatColors.primaryBlue) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = authFieldColors(),
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            // ── Téléphone ───────────────────────────────────────────────────
+            OutlinedTextField(
+                value = telephone,
+                onValueChange = { telephone = it; viewModel.effacerErreur() },
+                label = { Text("Téléphone") },
+                leadingIcon = { Icon(Icons.Default.Phone, contentDescription = null, tint = ChatColors.primaryBlue) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = authFieldColors(),
+            )
+
+            Spacer(Modifier.height(12.dp))
+
+            // ── Adresse ─────────────────────────────────────────────────────
+            OutlinedTextField(
+                value = adresse,
+                onValueChange = { adresse = it; viewModel.effacerErreur() },
+                label = { Text("Adresse") },
+                leadingIcon = { Icon(Icons.Default.Home, contentDescription = null, tint = ChatColors.primaryBlue) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(12.dp),
+                colors = authFieldColors(),
+            )
+
+            Spacer(Modifier.height(12.dp))
+
             // ── Mot de passe ────────────────────────────────────────────────
             OutlinedTextField(
                 value = motDePasse,
                 onValueChange = { motDePasse = it; viewModel.effacerErreur() },
-                label = { Text("Mot de passe (min. 6 caractères)") },
+                label = { Text("Mot de passe (min. 8 caractères)") },
                 leadingIcon = { Icon(Icons.Default.Lock, contentDescription = null, tint = ChatColors.primaryBlue) },
                 trailingIcon = {
                     IconButton(onClick = { mdpVisible = !mdpVisible }) {
@@ -202,7 +252,17 @@ fun RegisterScreen(
 
             // ── Bouton S'inscrire ───────────────────────────────────────────
             Button(
-                onClick = { viewModel.sInscrire(prenom, nom, email, motDePasse) },
+                onClick = {
+                    viewModel.sInscrire(
+                        prenom = prenom,
+                        nom = nom,
+                        email = email,
+                        motDePasse = motDePasse,
+                        dateNaissance = dateNaissance,
+                        telephone = telephone,
+                        adresse = adresse,
+                    )
+                },
                 enabled = !uiState.isLoading,
                 modifier = Modifier
                     .fillMaxWidth()

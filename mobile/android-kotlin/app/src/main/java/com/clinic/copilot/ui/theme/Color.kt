@@ -2,16 +2,15 @@ package com.clinic.copilot.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Couleurs legacy Material (conservées pour compatibilité)
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
-
-// ── Tokens Clinic Copilot (alias de ChatColors pour le MaterialTheme) ──────
-val CcNavy  = Color(0xFF102D63)   // primary
-val CcBlue  = Color(0xFF1769E8)   // secondary
-val CcTurquoise = Color(0xFF13B9C1) // tertiary
-val CcBackground = Color(0xFFF7FAFE)
+// Tokens Clinic Copilot (alignés sur ChatColors pour MaterialTheme)
+val CcNavy = Color(0xFF0B2545)
+val CcBlue = Color(0xFF1565D8)
+val CcBlueLight = Color(0xFF60A5FA)
+val CcTurquoise = Color(0xFF0EA5A4)
+val CcBackground = Color(0xFFF4F8FC)
+val CcSurface = Color(0xFFFFFFFF)
+val CcSurfaceVariant = Color(0xFFEFF6FF)
+val CcTextMain = Color(0xFF0F172A)
+val CcTextMuted = Color(0xFF64748B)
+val CcDarkBackground = Color(0xFF0B1220)
+val CcDarkSurface = Color(0xFF131D31)

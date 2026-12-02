@@ -92,6 +92,12 @@ interface ClinicApiService {
     @GET("api/doctors/me")
     suspend fun getMyDoctorProfile(): DoctorProfileDto
 
+    @POST("api/doctors/me")
+    suspend fun createDoctorProfileWithToken(
+        @retrofit2.http.Header("Authorization") authorization: String,
+        @Body request: DoctorProfileUpdateRequest,
+    ): DoctorProfileDto
+
     @PUT("api/doctors/me")
     suspend fun updateMyDoctorProfile(@Body request: DoctorProfileUpdateRequest): DoctorProfileDto
 

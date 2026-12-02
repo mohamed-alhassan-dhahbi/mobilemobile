@@ -15,6 +15,7 @@ data class RegisterUserRequest(
     val lastName: String,
     val email: String,
     val password: String,
+    val dateOfBirth: String,
     val role: String = "PATIENT",
 )
 
@@ -110,24 +111,15 @@ data class DoctorProfileUpdateRequest(
 // ── Profil Patient ─────────────────────────────────────────────────────────────
 
 data class PatientProfileDto(
+    val id: String? = null,
     val userId: String? = null,
-    val firstName: String? = null,
-    val lastName: String? = null,
-    val phone: String? = null,
-    val dateOfBirth: String? = null,
-    val bloodType: String? = null,
-    val allergies: String? = null,
-    val medicalHistory: String? = null,
+    val phoneNumber: String? = null,
+    val address: String? = null,
 )
 
 data class PatientProfileUpdateRequest(
-    val firstName: String,
-    val lastName: String,
-    val phone: String? = null,
-    val dateOfBirth: String? = null,
-    val bloodType: String? = null,
-    val allergies: String? = null,
-    val medicalHistory: String? = null,
+    val phoneNumber: String? = null,
+    val address: String? = null,
 )
 
 // ── Rendez-vous & Disponibilités ───────────────────────────────────────────────
