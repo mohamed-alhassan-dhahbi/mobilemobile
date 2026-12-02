@@ -40,6 +40,10 @@ class AppPreferences @Inject constructor(
     @Volatile
     private var cachedGatewayUrl: String = DEFAULT_GATEWAY_URL
 
+    val gatewayBaseUrl: Flow<String> = dataStore.data
+        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
+        .map { prefs -> normalizeBaseUrl(prefs[KEY_GATEWAY_URL] ?: DEFAULT_GATEWAY_URL) }
+
     init {
         scope.launch {
             gatewayBaseUrl.collect { url ->
@@ -47,10 +51,6 @@ class AppPreferences @Inject constructor(
             }
         }
     }
-
-    val gatewayBaseUrl: Flow<String> = dataStore.data
-        .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-        .map { prefs -> normalizeBaseUrl(prefs[KEY_GATEWAY_URL] ?: DEFAULT_GATEWAY_URL) }
 
     val rememberedEmail: Flow<String> = dataStore.data
         .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
